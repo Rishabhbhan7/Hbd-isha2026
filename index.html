@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Sister!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            animation: slideUp 1s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .card::-webkit-scrollbar { width: 0px; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #ff4757;
+            font-size: 2em;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        h3 {
+            color: #2f3542;
+            margin-top: 0;
+            font-size: 1.2em;
+            border-bottom: 2px solid #ff6b81;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        p {
+            color: #4f4f4f;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .gallery {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 10px 0;
+            scroll-snap-type: x mandatory;
+        }
+
+        .gallery::-webkit-scrollbar { height: 6px; }
+        .gallery::-webkit-scrollbar-thumb { background: #ffb8b8; border-radius: 10px; }
+
+        .gallery img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+            flex-shrink: 0;
+            scroll-snap-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .bro-photo-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .sister-photo {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 0 20px rgba(255, 107, 129, 0.5);
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 10px rgba(161, 196, 253, 0.5); }
+            to { box-shadow: 0 0 25px rgba(161, 196, 253, 0.9); }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #57606f;
+            font-size: 1.1em;
+        }
+
+        .bubbles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+        }
+        
+        .bubble {
+            position: absolute; bottom: -100px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            animation: rise 10s infinite ease-in;
+        }
+        
+        .bubble:nth-child(1) { width: 40px; height: 40px; left: 10%; animation-duration: 8s; }
+        .bubble:nth-child(2) { width: 20px; height: 20px; left: 20%; animation-duration: 5s; animation-delay: 1s; }
+        .bubble:nth-child(3) { width: 50px; height: 50px; left: 35%; animation-duration: 7s; animation-delay: 2s; }
+        .bubble:nth-child(4) { width: 30px; height: 30px; left: 50%; animation-duration: 11s; }
+        .bubble:nth-child(5) { width: 60px; height: 60px; left: 70%; animation-duration: 6s; animation-delay: 3s; }
+        
+        @keyframes rise {
+            0% { bottom: -100px; transform: translateX(0); }
+            50% { transform: translateX(100px); }
+            100% { bottom: 1080px; transform: translateX(-200px); }
+        }
+    </style>
+</head>
+<body onclick="fireConfetti()">
+
+    <div class="bubbles">
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+        <div class="bubble"></div><div class="bubble"></div>
+    </div>
+
+    <div class="card">
+        <h1>Happy Birthday! 🎉</h1>
+
+        <div class="section">
+            <h3>From Your Bestie 👯‍♀️</h3>
+            
+            <div class="gallery">
+                <img src="https://i.ibb.co/XkFDrsbN/x.jpg" alt="Pic 1">
+                <img src="https://i.ibb.co/Q7cKtbGj/x.jpg" alt="Pic 2">
+                <img src="https://i.ibb.co/5g0kxp7w/x.jpg" alt="Pic 3">
+                <img src="https://i.ibb.co/tT9JV4bY/x.jpg" alt="Pic 4">
+            </div>
+
+            <p>Through all our crazy moments and endless pictures, you've always been one of my favorite people in the world. Wishing you the happiest birthday ever! Love you so much! ❤️</p>
+        </div>
+
+        <div class="section">
+            <h3>From Your Brother 👦</h3>
+            
+            <div class="bro-photo-container">
+                <img src="https://i.ibb.co/k2gvbCyj/x.jpg" alt="Brother and Sister" class="sister-photo">
+            </div>
+
+            <p>We might not talk every single day, and we might only have a few pictures together, but I want you to know our bond is just as strong. I'm so glad you're my sworn sister. Always wishing the absolute best for you.</p>
+        </div>
+
+        <div class="footer">
+            With all our love! ✨
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function fireConfetti() {
+            var duration = 2 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({ particleCount: 4, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4757', '#ff6b81', '#a1c4fd'] });
+                confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4757', '#ff6b81', '#a1c4fd'] });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+        window.onload = function() { setTimeout(fireConfetti, 300); };
+    </script>
+
+</body>
+</html>
